@@ -776,11 +776,11 @@ function Fx:TrackMult(ty)
         self:Token(self.ancFeverX, self.ancFeverY, "狂欢 ×2.2", MAGENTA)
     end
     if luck > self.mtLuck + 0.01 then
-        local luckTag = (luck < 1.99) and "对子 ×" or "三连 ×"
+        local luckTag = (luck < 1.99) and "双核 ×" or "共振 ×"
         self:Token(self.ancSlotX, self.ancSlotY, luckTag .. Number.FormatMul(luck), (luck >= 25) and GOLD or CYAN)
     end
     if ad and not self.mtAd then
-        self:Token(self.ancAdX, self.ancAdY, "印钞 ×3", GREEN)
+        self:Token(self.ancAdX, self.ancAdY, "增产 ×3", GREEN)
     end
     if surp > self.mtSurprise + 0.01 then
         self:Token(self.screenW * 0.5, self.screenH * 0.62, "奇遇 ×" .. Number.FormatMul(surp), ORANGE)
@@ -919,7 +919,7 @@ function Fx:OnJpLamp(lamps, added)
     local near = (lamps or 0) >= (Config.JACKPOT.LAMPS - 1)
     self:Burst(x, y, 10 + (added or 1) * 6, GOLD, 190, 3.0, 4)
     self:Ring(x, y, 6, 60, GOLD, 0.4, 3)
-    self:UiPop(x, y - 34, near and "JP 灯 差 1 盏!!" or ("JP 灯 +" .. tostring(added or 1) .. "!"), GOLD, near and 19 or 16)
+    self:UiPop(x, y - 34, near and "晶核差 1 颗!!" or ("晶核充能 +" .. tostring(added or 1) .. "!"), GOLD, near and 19 or 16)
     self.lightFlash = max(self.lightFlash, 0.6)
     self.lightCol = GOLD
 end
@@ -947,7 +947,7 @@ function Fx:OnJpResult(tierId, round, bonus)
     self.lightFlash = 1.3
     self.lightCol = col
     if tierId == "next" then
-        self:UiPop(x, y - 60, "NEXT!! 倍数 ×" .. tostring((bonus or 1) + 1), GREEN, 22)
+        self:UiPop(x, y - 60, "升阶!! 倍数 ×" .. tostring((bonus or 1) + 1), GREEN, 22)
         self:AddKick(0.5, true)
     else
         self:AddHitstop(0.12)
@@ -1100,7 +1100,7 @@ function Fx:OnSlotWin(prize)
         self.lastSlotStampT = self.time
     end
     if m >= 50 then
-        self:Stamp(m >= 100 and "百倍狂潮!!" or "皇冠暴富!", "全场收益 ×" .. tostring(m), (m >= 100) and MAGENTA or GOLD, 5, 2.2, true, "slot")
+        self:Stamp(m >= 100 and "星耀百倍!!" or "皇冠盛典!", "全场收益 ×" .. tostring(m), (m >= 100) and MAGENTA or GOLD, 5, 2.2, true, "slot")
         self:CoinFountain(sx, sy, 16, 1.5)
         self:Burst(sx, sy, 30, col, 300, 4, 8)
         self:Confetti(40, 0, self.screenW, -10)
@@ -1109,7 +1109,7 @@ function Fx:OnSlotWin(prize)
         self.lightFlash = 1.4
         self.lightCol = col
     elseif m >= 10 then
-        self:Stamp("大奖 ×" .. tostring(m), prize.label or "", col, 4, 1.6, true, "slot")
+        self:Stamp("星耀 ×" .. tostring(m), prize.label or "", col, 4, 1.6, true, "slot")
         self:CoinFountain(sx, sy, 8, 1.2)
         self:Burst(sx, sy, 22, col, 240, 3.4, 5)
         self:AddFlash(95, col)

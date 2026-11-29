@@ -412,7 +412,7 @@ local callbacks = {
             local cd = math.ceil(game.tycoon:GetAdCooldown(placementId))
             local boostLeft = (placementId == "boost_3x") and math.ceil(game.tycoon.adBoostLeft or 0) or 0
             local msg = (boostLeft > 0)
-                and ("×3印钞生效中，剩余 " .. Number.FormatClock(boostLeft))
+                and ("×3增产生效中，剩余 " .. Number.FormatClock(boostLeft))
                 or ("冷却中，还需 " .. Number.FormatClock(cd))
             if game.fx then
                 game.fx:UiPop((game.fx.screenW or 360) * 0.5, (game.fx.screenH or 667) * 0.24, msg, Skin.C.cyan, 16)
@@ -531,7 +531,7 @@ local callbacks = {
         if not ty or not payout or payout.adClaimed then return end
         Sfx.Play("click")
         MockAd.Show("jackpot_2x",
-            string.format("JP 大奖再领一份：额外 +%s（模拟广告）", Number.FormatCash(payout.amount or 0)),
+            string.format("金库宝藏再领一份：额外 +%s（模拟广告）", Number.FormatCash(payout.amount or 0)),
             function()
                 if game.tycoon then
                     game.tycoon:ClaimJpAdDouble(payout)

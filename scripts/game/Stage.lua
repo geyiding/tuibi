@@ -507,7 +507,7 @@ end
 -- 倍率霓虹招牌
 -- ----------------------------------------------------------------------------
 local CHIP_COLS = { C.cyan, C.magenta, C.gold, C.green, ORANGE }
-local CHIP_HEAD = { "连击", "狂欢", "三连", "印钞", "奇遇" }
+local CHIP_HEAD = { "连击", "狂欢", "共振", "增产", "奇遇" }
 
 function Stage:DrawMultSign(nvg, run, fx, cx, cy, u, t, dt, font)
     -- 1. 显示值追随实际值（增益上涨时快速滚动，过期回落时稍慢）
@@ -625,7 +625,7 @@ function Stage:DrawMultSign(nvg, run, fx, cx, cy, u, t, dt, font)
                 local kk = (v < 100) and floor(v * 10 + 0.5) or floor(v + 0.5) * 100
                 if kk ~= self.chipKey_[i] then
                     self.chipKey_[i] = kk
-                    local head = (i == 3 and v < 1.99) and "对子" or CHIP_HEAD[i]
+                    local head = (i == 3 and v < 1.99) and "双核" or CHIP_HEAD[i]
                     self.chipTxt_[i] = head .. "×" .. Number.FormatMul(v)
                 end
                 totalW = totalW + EstTextW(self.chipTxt_[i], fsC) + padC + gapC
@@ -715,7 +715,7 @@ function Stage:DrawLuckBars(nvg, run, cx, cy, u, t, font)
         local lk = floor(luckMult * 10 + 0.5) * 1000 + math.ceil(run.luckTimer)
         if lk ~= self.luckKey_ then
             self.luckKey_ = lk
-            local luckTag = (luckMult < 1.99) and "对子 ×" or "幸运 ×"
+            local luckTag = (luckMult < 1.99) and "双核 ×" or "共振 ×"
             self.luckTxt_ = luckTag .. Number.FormatMul(luckMult) .. " · " .. tostring(max(1, math.ceil(run.luckTimer))) .. "s"
         end
         nvgFontSize(nvg, 12 * u)

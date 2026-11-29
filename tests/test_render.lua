@@ -168,7 +168,7 @@ ty.luckMult = 1.5
 ty.luckTimer = 6.2
 ty.luckDur = 8.0
 ty.slotSpinning = false
-ty.slotGrid = { 2, 6, 6, 5, 5, 3, 5, 3, 2 }
+ty.slotGrid = { 5, 2, 3, 6, 1, 5, 4 }
 ty.slotReels = { 5, 5, 6 }
 ty.slotWinLine = 5
 ty.jpPool = 2.26e5
@@ -176,11 +176,11 @@ ty.jpRefCps = 1.42e4
 stg.jp_.shownPool = 0
 stg:Render("nvg_stub")
 assert(stg.jp_.shownPool >= ty:GetJpTierAmount("major") and stg.jp_.shownPool >= ty:GetJpTierAmount("grand") * 0.99,
-    "GRAND 奖池显示必须走 150s 保底，绝不能小于 MAJOR: shown=" .. tostring(stg.jp_.shownPool))
-assert(stg.chipTxt_[3] == "对子×1.5", "对子小奖芯片应显示 对子×1.5: " .. tostring(stg.chipTxt_[3]))
-assert(stg.luckTxt_:sub(1, #"对子") == "对子", "对子小奖光条应显示 对子 ×1.5: " .. tostring(stg.luckTxt_))
+    "超级金库奖池显示必须走 150s 保底，绝不能小于黄金档: shown=" .. tostring(stg.jp_.shownPool))
+assert(stg.chipTxt_[3] == "双核×1.5", "双核共振芯片应显示 双核×1.5: " .. tostring(stg.chipTxt_[3]))
+assert(stg.luckTxt_:sub(1, #"双核") == "双核", "双核共振光条应显示 双核 ×1.5: " .. tostring(stg.luckTxt_))
 
--- (e) JP 宝藏舱：九宫格听牌转动 / 中奖线 / 宝箱 / JP CHANCE 开场 / 跑灯 / NEXT 定格 / 倾泻巨额数字
+-- (e) 六角蜂巢共振核：蓄能冲刺 / 共振光束 / 金库宝箱 / 炉芯超频逐级攀升（惊喜/黄金/超级/升阶）/ 倾泻巨额数字
 ty.jpPool = 3.21e9
 ty.jpRefCps = 2e6
 ty.jpLamps = 6
@@ -188,10 +188,14 @@ ty.slotSpinning = true
 ty.slotSpinT = 1.2
 ty.slotSpinDur = 2.1
 ty.slotLockAt = { 0.22, 0.40, 0.97 }
+ty.slotPending = nil
 stg:Render("nvg_stub")
+ty.slotPending = { grid = { 5, 5, 3, 7, 5, 1, 7 }, reach = true }
+stg:Render("nvg_stub")
+ty.slotPending = nil
 ty.slotSpinning = false
 ty.slotLockAt = nil
-ty.slotGrid = { 7, 2, 3, 5, 5, 5, 1, 7, 4 }
+ty.slotGrid = { 5, 5, 3, 7, 5, 1, 7 }
 ty.slotReels = { 5, 5, 5 }
 ty.slotWinLine = 1
 ty.slotFlashT = 0.6
@@ -200,18 +204,21 @@ for _, ln in ipairs({ 2, 3, 4, 5 }) do ty.slotWinLine = ln; stg:Render("nvg_stub
 ty:StartJpChance("lamps")
 for _ = 1, 3 do game.time = game.time + 0.4; ty.jpT = ty.jpT + 0.4; stg:Render("nvg_stub") end
 ty:BeginJpSpin()
-for k = 1, 9 do ty.jpT = k * 0.38; ty.jpCell = ty:GetJpSpinCell(ty.jpT); stg:Render("nvg_stub") end
-ty.jpPhase = "result"; ty.jpResult = "next"; ty.jpT = 0.2
-stg:Render("nvg_stub")
-ty.jpResult = "grand"
-stg:Render("nvg_stub")
+for _, tid in ipairs({ "mini", "major", "grand", "next" }) do
+    ty.jpPhase = "spin"
+    ty.jpResult = tid
+    for k = 1, 5 do ty.jpT = k * 0.68; stg:Render("nvg_stub") end
+    ty.jpPhase = "result"
+    ty.jpT = 0.2
+    stg:Render("nvg_stub")
+end
 ty.jpBonus = 2
 ty:JpRelease("grand")
 for k = 1, 8 do ty.jpT = k * 0.45; stg:Render("nvg_stub") end
 ty.jpPhase = nil
 stg:Render("nvg_stub")
 for sym = 1, #Config.SLOT_SYMBOLS do Stage.DrawSlotSymbol("nvg_stub", sym, 50, 50, 12, "sans") end
--- 成品贴图路径（slot/ 与 jp/ 贴图存在时走 Art.DrawSprite）
+-- 成品贴图路径（slot_sym_1..7 存在时走 Art.DrawSprite，六角蜂巢不使用方形底板）
 local savedSprites = {}
 for _, k in ipairs({ "slot_sym_1", "slot_sym_2", "slot_sym_3", "slot_sym_4", "slot_sym_5", "slot_sym_6", "slot_sym_7",
     "slot_cell", "slot_center", "jp_tile_mini", "jp_tile_major", "jp_tile_grand", "jp_tile_next" }) do
@@ -219,7 +226,7 @@ for _, k in ipairs({ "slot_sym_1", "slot_sym_2", "slot_sym_3", "slot_sym_4", "sl
     Skin.SPRITES[k] = Skin.AUTO_SPRITES[k]
 end
 _G.nvgCreateImage = function() return 1 end
-ty.slotGrid = { 7, 2, 3, 5, 5, 5, 1, 7, 6 }
+ty.slotGrid = { 5, 5, 3, 7, 5, 1, 7 }
 ty.slotWinLine = 1
 stg:Render("nvg_stub")
 ty:StartJpChance("lamps"); ty:BeginJpSpin(); ty.jpT = 1.0
@@ -236,12 +243,12 @@ Config.SHOW_PERF_HUD = false
 -- 4. Fx 全回调与 2D / 3D 投射渲染路径校验
 fx:OnPegHit({ x = 180, y = 120 }, { x = 180, y = 120, kind = "mult" })
 fx:OnScore(2500, 180, 120, true, 12, "drop", 500)
-fx:OnGateWin({ x = 180, y = 216 }, "过门 ×2 + 幸运三连!")
+fx:OnGateWin({ x = 180, y = 216 }, "过门 ×2 + 蜂巢共振!")
 fx:OnUnlockCoin(Config.COINS.midas)
 fx:OnPrestige(4, 6, "A 轮霓虹集团")
 fx:OnRankUp(Config.RANKS[#Config.RANKS])
 fx:OnSkillPointsGain(5, 10)
-fx:OnAdReward("超级印钞 ×3 激活!")
+fx:OnAdReward("超级增产 ×3 激活!")
 fx:OnFrontDrop({ kind = "gold", x = 180, y = 540 }, 12000, true)
 fx:OnSideDrain({ kind = "gold", x = 35, y = 490 })
 fx:OnLightning(120, 150, 220, 340)
@@ -254,8 +261,8 @@ fx:OnJpLamp(3, 1)
 fx:OnJpLamp(6, 2)
 fx:OnJpChance(1e9, "lamps")
 for _, id in ipairs({ "mini", "major", "grand", "next" }) do fx:OnJpResult(id, 1, 1) end
-fx:OnJpRelease({ tier = "grand", name = "GRAND JP", amount = 3e9, bonus = 2, col = Config.JACKPOT.TIERS.grand.col })
-fx:OnJpRelease({ tier = "mini", name = "MINI JP", amount = 1e7, bonus = 1, col = Config.JACKPOT.TIERS.mini.col })
+fx:OnJpRelease({ tier = "grand", name = "超级金库", amount = 3e9, bonus = 2, col = Config.JACKPOT.TIERS.grand.col })
+fx:OnJpRelease({ tier = "mini", name = "惊喜宝盒", amount = 1e7, bonus = 1, col = Config.JACKPOT.TIERS.mini.col })
 for _, prize in pairs(Config.SLOT_PRIZES) do
     fx:OnSlotWin(prize)
 end
@@ -456,7 +463,7 @@ assert(not pop:IsOpen() and pop.pending_ == nil, "OvertakePopup:Reset 必须清�
 ty.runner.active = true; ty.runner.x = 160; ty.runner.dir = 1
 ty.balloon.active = true; ty.balloon.x = 180; ty.balloon.y = 120
 ty.luckMult = 10; ty.luckTimer = 8.0; ty.luckDur = 10.0
-ty.surpriseMult = 18; ty.surpriseTimer = 14.5; ty.surpriseDur = 18.0; ty.surpriseName = "12面骰子"
+ty.surpriseMult = 18; ty.surpriseTimer = 14.5; ty.surpriseDur = 18.0; ty.surpriseName = "12面棱晶"
 stg.GetAbsoluteLayout = function() return { x = 0, y = 108, w = 390, h = 580 } end
 stg:Render("nvg_stub")
 assert(stg.balloonRect_.w > 0 and stg.balloonRect_.h > 0, "黄金气球渲染后必须更新可点击矩形")
@@ -486,7 +493,7 @@ ty.physics.towers = {}
 fx2:OnRunnerHit(160, 500, { face = 9, mult = 9, dur = 18 })
 fx2:OnBalloonPop(180, 120, "黄金气球 ×15!", "mult")
 fx2:OnGoldRush(15, 10, 12)
-fx2:OnSurpriseMult(18, 18, "12面骰子")
+fx2:OnSurpriseMult(18, 18, "12面棱晶")
 fx2:OnTowerLayer(120, 442, 9, 9, true)
 fx2:OnTowerComplete(120, 442, "金库双塔落成！")
 fx2:OnTowerTopple(120, 442, "金库双塔落成！")

@@ -13,7 +13,7 @@ RedeemCodes.CODES = {
         desc = "180秒产值现金 + 满槽狂欢",
     },
     COIN888 = {
-        label = "金币狂潮礼",
+        label = "金币盛宴礼",
         cashSeconds = 300,
         minCash = 12000,
         dropBonusCoins = 10,
@@ -23,7 +23,7 @@ RedeemCodes.CODES = {
         label = "IPO传奇股礼",
         shares = 5,
         boostSec = 180,
-        desc = "5股传奇声望股 + 3分钟×3印钞",
+        desc = "5股传奇声望股 + 3分钟×3增产",
     },
 }
 

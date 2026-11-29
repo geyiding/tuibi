@@ -69,8 +69,8 @@ function Tycoon.New(fxListener, opts)
     self.luckDur = 0
     self.luckName = ""
     self.slotFlashT = 0
-    -- 九宫格（行优先 1..9）、本次中奖线、每列停轮时间点（听牌时第三列拖长）
-    self.slotGrid = { 2, 4, 1, 1, 2, 3, 5, 3, 6 }
+    -- 六角蜂巢 7 格（1=中心主核，2..7=外圈晶槽）、本次共振链、冲刺拖长锁止
+    self.slotGrid = { 1, 2, 3, 4, 5, 6, 2 }
     self.slotWinLine = nil
     self.slotLockAt = nil
 
@@ -876,18 +876,26 @@ end
 
 function Tycoon:BuildSlotGrid(reels, winLine, chests, jpLine)
     local lines = Config.SLOT_LINES
+    local nCells = Config.HEX_CELL_COUNT or 7
     local g = {}
     local fixed = {}
     local fixLine = winLine or jpLine
+    local centerSym
     if fixLine then
         local ln = lines[fixLine]
         for k = 1, 3 do
             g[ln[k]] = (reels and reels[k]) or 1
             fixed[ln[k]] = true
         end
+        centerSym = g[1]
+    else
+        centerSym = (reels and reels[1]) or (floor(self.rng() * 6) + 1)
+        if centerSym < 1 or centerSym > 6 then centerSym = 1 end
+        g[1] = centerSym
+        fixed[1] = true
     end
     local free = {}
-    for i = 1, 9 do
+    for i = 1, nCells do
         if not fixed[i] then free[#free + 1] = i end
     end
     for _ = 1, (chests or 0) do
@@ -896,17 +904,14 @@ function Tycoon:BuildSlotGrid(reels, winLine, chests, jpLine)
         g[free[j]] = JP_SYM
         table.remove(free, j)
     end
-    for _ = 1, 24 do
-        for k = 1, #free do g[free[k]] = floor(self.rng() * 6) + 1 end
-        local clean = true
-        for li = 1, #lines do
-            if li ~= fixLine then
-                local ln = lines[li]
-                local a, b, c = g[ln[1]], g[ln[2]], g[ln[3]]
-                if a == b and b == c then clean = false; break end
-            end
+    for k = 1, #free do
+        if centerSym >= 1 and centerSym <= 6 then
+            local pick = floor(self.rng() * 5) + 1
+            if pick >= centerSym then pick = pick + 1 end
+            g[free[k]] = pick
+        else
+            g[free[k]] = floor(self.rng() * 6) + 1
         end
-        if clean then break end
     end
     return g
 end
@@ -1015,7 +1020,7 @@ function Tycoon:HandleGateWin(coin)
     end
     self:AwardCash(self:GetCoinUnitValue(coin.kind, coin.level) * (0.18 + gateLv * 0.025), coin.x, coin.y, "gate", true)
     local queued = self:QueueSlotSpin()
-    local rewardName = queued and string.format("过门 ×%d + 幸运三连!", dropCnt) or string.format("过门落币 ×%d!", dropCnt)
+    local rewardName = queued and string.format("过门 ×%d + 蜂巢共振!", dropCnt) or string.format("过门落币 ×%d!", dropCnt)
     Emit(self.fx, "OnGateWin", coin, rewardName)
 end
 
@@ -1350,7 +1355,7 @@ function Tycoon:ClaimJpAdDouble(payout)
     local amt = (payout.amount or 0) + 0.0
     self.adWatchCount = (self.adWatchCount or 0) + 1
     self:AddWealth(amt, false)
-    Emit(self.fx, "OnAdReward", (payout.name or "JP") .. " 翻倍 +" .. Number.FormatCash(amt))
+    Emit(self.fx, "OnAdReward", (payout.name or "金库宝藏") .. " 翻倍 +" .. Number.FormatCash(amt))
     return amt
 end
 
@@ -1408,7 +1413,7 @@ function Tycoon:ClaimPendingDice()
     local mult = max(1, d.mult or 1)
     local dur = d.dur or 8
     local fromAd = (d.rerolled == true)
-    self:ApplySurpriseMult(mult, dur, "12面骰子", fromAd)
+    self:ApplySurpriseMult(mult, dur, "12面棱晶", fromAd)
     local rainCnt = fromAd and 6 or ((mult <= 1) and 3 or 0)
     if rainCnt > 0 then
         local hi = self:GetHighestUnlockedCoin()
@@ -1724,7 +1729,7 @@ function Tycoon:ApplyAdReward(placementId)
 
     if placementId == "boost_3x" then
         self.adBoostLeft = min(300, self.adBoostLeft + 180)
-        Emit(self.fx, "OnAdReward", "超级印钞 ×3 激活!")
+        Emit(self.fx, "OnAdReward", "超级增产 ×3 激活!")
         return true, "全场收益 ×3 生效 180 秒（上限 300 秒）"
     elseif placementId == "instant_fever" then
         self:TriggerFever(true)
@@ -1762,7 +1767,7 @@ function Tycoon:ApplyAdReward(placementId)
         self.totalSkillPoints = self.totalSkillPoints + pv.adSp
         Emit(self.fx, "OnSkillPointsGain", pv.adSp)
         self.activeAirdrop = nil
-        Emit(self.fx, "OnAdReward", string.format("风投暴富 +%s · +%d技能点 · 60秒×5!", Number.FormatCash(amt), pv.adSp))
+        Emit(self.fx, "OnAdReward", string.format("风投狂飙 +%s · +%d技能点 · 60秒×5!", Number.FormatCash(amt), pv.adSp))
         return true, string.format("到账 %s + %d技能点 + 22层金库巨塔(含4巨币) + 60秒全场×5!", Number.FormatCash(amt), pv.adSp)
     end
     return true, "奖励已发放"

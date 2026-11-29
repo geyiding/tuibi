@@ -212,7 +212,7 @@ Config.COINS = {
         id = "nuke", name = "核能烈焰", short = "核爆", rarity = "legendary", family = "blast",
         baseChips = 140, multAdd = 1.3, massMul = 1.5, radiusMul = 1.15, restitution = 0.42, feverGain = 16,
         explodeRadius = 104, explodeForce = 340, fuseTime = 3.2, doubleBlast = true,
-        desc = "双重超大爆破冲击，轰飞前方币堆并引爆 1.6 倍核爆奖。",
+        desc = "双重超大爆破冲击，轰飞前方币堆并引爆 1.6 倍核爆收益。",
         color = { base = { 255, 76, 42 }, dark = { 140, 22, 14 }, light = { 255, 224, 120 }, rim = { 255, 166, 52 }, glow = { 255, 100, 46 } },
         symbol = "flame",
     },
@@ -315,7 +315,7 @@ Config.RELICS = {
     mag_lip      = { id = "mag_lip",      name = "磁力前沿",   rarity = "rare",      price = 36, icon = "magnet", desc = "前沿掉落前倍率+30%" },
     powder_keg   = { id = "powder_keg",   name = "超级火药",   rarity = "rare",      price = 35, icon = "bomb",   desc = "爆炸范围+40%，伤害x1.5" },
     tesla_coil   = { id = "tesla_coil",   name = "高压线圈",   rarity = "rare",      price = 36, icon = "bolt",   desc = "所有闪电额外+2跳且充能" },
-    clover       = { id = "clover",       name = "幸运四叶草", rarity = "rare",      price = 34, icon = "clover", desc = "幸运三连出大奖概率翻倍" },
+    clover       = { id = "clover",       name = "幸运四叶草", rarity = "rare",      price = 34, icon = "clover", desc = "蜂巢共振高倍触发率翻倍" },
     medkit       = { id = "medkit",       name = "救急芯片",   rarity = "common",    price = 25, icon = "heart",  desc = "过关回1心，满血+30积分" },
     big_pouch    = { id = "big_pouch",    name = "大额币袋",   rarity = "common",    price = 28, icon = "bag",    desc = "每关基础投币数+4" },
     recycler     = { id = "recycler",     name = "回收磁爪",   rarity = "rare",      price = 34, icon = "magnet", desc = "侧漏币25%概率回队列" },
@@ -357,7 +357,7 @@ Config.BOSSES = {
     },
     furnace = {
         id = "furnace", name = "熔金巨轮", act = 2, icon = "flame",
-        desc = "周期空投占道熔渣币，推落可炸出8倍熔金大奖。",
+        desc = "周期空投占道熔渣币，推落可炸出8倍熔金收益。",
     },
     vaultbeast = {
         id = "vaultbeast", name = "终极吞金兽", act = 3, icon = "skull",
@@ -381,8 +381,8 @@ Config.EVENTS = {
     },
     lucky_wheel = {
         id = "lucky_wheel", name = "午夜奇遇", icon = "clover",
-        desc = "神秘商人邀你开启惊喜礼盒：50%得双倍，50%领保底礼。",
-        a = { text = "开启惊喜盒", effect = "gamble_tickets" },
+        desc = "神秘商人邀你开启惊喜礼盒：50%得双倍，50%领暖心礼。",
+        a = { text = "开启惊喜盒", effect = "mystery_gift" },
         b = { text = "稳拿20券", effect = "safe_tickets" },
     },
     neon_spring = {
@@ -411,7 +411,7 @@ Config.DIFFICULTY = {}
 for i = 1, 20 do
     Config.DIFFICULTY[i] = {
         level = i,
-        name = (i == 1) and "标准街机" or ("超频 " .. i),
+        name = (i == 1) and "标准模式" or ("超频 " .. i),
         targetMul = 1 + (i - 1) * 0.14,
         ammoDelta = (i >= 10) and -2 or ((i >= 5) and -1 or 0),
         startHearts = (i >= 15) and 4 or 5,
@@ -452,14 +452,14 @@ Config.MACHINE_UPGRADES = {
       desc = "每秒自动持续投币，等级越高永动射速越快。" },
     { id = "pusher_turbo", name = "涡轮推板",   short = "推板马力", relic = "turbo_pusher",  baseSp = 2, spStep = 0.032, spQuad = 0, maxLv = 20,
       multPerLv = 1.010, desc = "加快推板往复速度并加大前推力，金币瀑布更猛；全币收益每级 ×1.01。" },
-    { id = "global_mult",  name = "印钞倍率",   short = "全币倍率", relic = "vip_card",      baseSp = 2, spStep = 0.020, spQuad = 0, maxLv = 300,
+    { id = "global_mult",  name = "全币增幅",   short = "全币倍率", relic = "vip_card",      baseSp = 2, spStep = 0.020, spQuad = 0, maxLv = 300,
       desc = "全场所有掉落与特效收益每级永久 ×1.0205。" },
     { id = "multi_shot",   name = "多管齐射",   short = "双发齐射", relic = "first_surge",   baseSp = 2, spStep = 0.032, spQuad = 0, maxLv = 15,
       desc = "每次自动或手点投币，高概率一次喷出 2~3 枚币（10级起可三连发）。" },
     { id = "crit_power",   name = "暴击增幅",   short = "暴击爆伤", relic = "crit_seal",     baseSp = 2, spStep = 0.032, spQuad = 0, maxLv = 20,
       desc = "大幅提升暴击触发率与金光暴击伤害倍数。" },
     { id = "gate_master",  name = "黄金幸运门", short = "幸运门",   relic = "wide_gate",     baseSp = 2, spStep = 0.032, spQuad = 0, maxLv = 20,
-      multPerLv = 1.010, desc = "加宽移动幸运门，提升过门币雨与幸运三连高倍概率；全币收益每级 ×1.01。" },
+      multPerLv = 1.010, desc = "加宽移动幸运门，提升过门币雨与蜂巢共振高倍概率；全币收益每级 ×1.01。" },
     { id = "peg_gold",     name = "黄金钉阵",   short = "黄金钉阵", relic = "golden_pegs",   baseSp = 2, spStep = 0.032, spQuad = 0, maxLv = 11,
       multPerLv = 1.010, desc = "每级转化 1 颗金色倍增钉并提升撞钉收益（上限 11 级全覆盖）；全币收益每级 ×1.01。" },
     { id = "fever_drive",  name = "狂欢超频",   short = "狂欢超频", relic = "fever_amp",     baseSp = 2, spStep = 0.032, spQuad = 0, maxLv = 20,
@@ -509,10 +509,10 @@ Config.TECH_UPGRADES = {
     { id = "mag_lip",     name = "磁力集束唇", relic = "mag_lip",     costSp = 6, mult = 1.22, desc = "前沿 36px 加速吸金跌落悬崖，爆分倍率 ×1.22。" },
     { id = "powder_keg",  name = "工业炸药库", relic = "powder_keg",  costSp = 7, mult = 1.24, desc = "炸弹/核爆/冲击波范围与威力 +35%，收益 ×1.24。" },
     { id = "tesla_coil",  name = "超导特斯拉", relic = "tesla_coil",  costSp = 7, mult = 1.25, desc = "闪电链额外 +2 跳且每次跳电增幅 ×1.25。" },
-    { id = "clover",      name = "四叶草财神", relic = "clover",      costSp = 7, mult = 1.26, desc = "大幅提升幸运三连高倍概率与星耀触发率至 65%，产值 ×1.26。" },
-    { id = "recycler",    name = "重力回流爪", relic = "recycler",    costSp = 8, mult = 1.28, desc = "侧漏全部转化为 50% 回收奖金，总收益 ×1.28。" },
+    { id = "clover",      name = "四叶草财神", relic = "clover",      costSp = 7, mult = 1.26, desc = "大幅提升蜂巢共振高倍概率与星耀触发率至 65%，产值 ×1.26。" },
+    { id = "recycler",    name = "重力回流爪", relic = "recycler",    costSp = 8, mult = 1.28, desc = "侧漏全部转化为 50% 回收收益，总收益 ×1.28。" },
     { id = "overclock",   name = "超频量子核", relic = "overclock",   costSp = 8, mult = 1.32, desc = "解锁满台溢出 ×0.2 回收收益，总收益 ×1.32。" },
-    { id = "prism",       name = "彩虹棱镜矩阵",relic = "prism",      costSp = 9, mult = 1.38, desc = "解锁终极棱镜增幅，全印钞机器效率 ×1.38！" },
+    { id = "prism",       name = "彩虹棱镜矩阵",relic = "prism",      costSp = 9, mult = 1.38, desc = "解锁终极棱镜增幅，全机台产值效率 ×1.38！" },
 }
 Config.TECH_BY_ID = {}
 for _, t in ipairs(Config.TECH_UPGRADES) do Config.TECH_BY_ID[t.id] = t end
@@ -578,19 +578,20 @@ Config.SLOT_SYMBOLS = {
     { id = "gem",   name = "红宝", col = { 255, 92, 146 }  },
     { id = "crown", name = "皇冠", col = { 255, 186, 48 }  },
     { id = "seven", name = "星钻", col = { 246, 94, 255 }  },
-    { id = "jp",    name = "JP宝箱", col = { 255, 196, 40 } }, -- 第 7 号：不参与连线，出现即点亮 1 盏 JP 灯
+    { id = "jp",    name = "金库宝箱", col = { 255, 196, 40 } }, -- 第 7 号：不参与连线，出现即点亮 1 盏宝库灯
 }
 Config.SLOT_JP_SYMBOL = 7
 
--- 九宫格幸运盘 5 条中奖线（格子编号按行优先 1..9：上行 1 2 3 / 中行 4 5 6 / 下行 7 8 9）
+-- 六角蜂巢共振核：7 格配置（1=中心主核，2..7=外圈顺时针：上/右上/右下/下/左下/左上）
+Config.HEX_CELL_COUNT = 7
 Config.SLOT_LINES = {
-    { 4, 5, 6 }, -- 中行（主线，最常中）
-    { 1, 2, 3 }, -- 上行
-    { 7, 8, 9 }, -- 下行
-    { 1, 5, 9 }, -- 左上→右下
-    { 7, 5, 3 }, -- 左下→右上
+    { 1, 2, 5 }, -- 纵轴穿透（中心 + 上 + 下）
+    { 1, 3, 6 }, -- 右斜穿透（中心 + 右上 + 左下）
+    { 1, 4, 7 }, -- 左斜穿透（中心 + 右下 + 左上）
+    { 1, 7, 3 }, -- 上双翼聚能（中心 + 左上 + 右上）
+    { 1, 6, 4 }, -- 下双翼聚能（中心 + 左下 + 右下）
 }
-Config.SLOT_LINE_WEIGHTS = { 40, 18, 18, 12, 12 }
+Config.SLOT_LINE_WEIGHTS = { 26, 22, 22, 15, 15 }
 
 -- 5.6 JP 大奖池（参考日式推币机 JP：平时持续“养分”积累奖池 + JP 灯阶梯，集满进入 JP CHANCE 跑灯抽奖，一次性放出）
 --   · 养分：每笔推币收入抽 10% 注入奖池；侧漏掉落的币 100% 流入奖池；三连没中也往奖池里塞一点
@@ -625,27 +626,27 @@ Config.JACKPOT = {
     },
     -- frac = 本次带走奖池的比例（GRAND 全部带走，奖池跨多轮滚雪球）；floorSec = 保底（按近 2 分钟真实收入速度的秒数）
     TIERS = {
-        mini  = { id = "mini",  name = "MINI JP",  frac = 0.15, floorSec = 15,  coins = 14, col = { 82, 224, 255 } },
-        major = { id = "major", name = "MAJOR JP", frac = 0.35, floorSec = 45,  coins = 24, col = { 255, 96, 186 } },
-        grand = { id = "grand", name = "GRAND JP", frac = 1.00, floorSec = 150, coins = 40, col = { 255, 206, 56 } },
-        next  = { id = "next",  name = "NEXT",     col = { 120, 255, 150 } },
+        mini  = { id = "mini",  name = "惊喜宝盒", frac = 0.15, floorSec = 15,  coins = 14, col = { 82, 224, 255 } },
+        major = { id = "major", name = "黄金宝藏", frac = 0.35, floorSec = 45,  coins = 24, col = { 255, 96, 186 } },
+        grand = { id = "grand", name = "超级金库", frac = 1.00, floorSec = 150, coins = 40, col = { 255, 206, 56 } },
+        next  = { id = "next",  name = "升阶",     col = { 120, 255, 150 } },
     },
 }
 
 Config.SLOT_PRIZES = {
-    miss         = { id = "miss",         mult = 1,   dur = 0, label = "差一点点",         col = { 176, 188, 216 }, rain = 0  },
-    pair         = { id = "pair",         mult = 1.5, dur = 8, label = "对子小奖 ×1.5!",   col = { 82, 224, 255 },  rain = 2  },
-    triple_low   = { id = "triple_low",   mult = 2,   dur = 8, label = "幸运双倍 ×2!",     col = { 76, 232, 138 },  rain = 3  },
-    triple_bolt  = { id = "triple_bolt",  mult = 3,   dur = 8, label = "霹雳三倍 ×3!",     col = { 72, 212, 255 },  rain = 4,  lightning = true },
-    triple_gem   = { id = "triple_gem",   mult = 5,   dur = 8, label = "红宝五倍 ×5!",     col = { 255, 96, 178 },  rain = 5  },
-    triple_crown = { id = "triple_crown", mult = 10,  dur = 8, label = "皇冠十倍 ×10!",    col = { 255, 206, 56 },  rain = 7,  vault = 1 },
+    miss         = { id = "miss",         mult = 1,   dur = 0, label = "蓄能充池",         col = { 176, 188, 216 }, rain = 0  },
+    pair         = { id = "pair",         mult = 1.5, dur = 8, label = "双核共振 ×1.5!",   col = { 82, 224, 255 },  rain = 2  },
+    triple_low   = { id = "triple_low",   mult = 2,   dur = 8, label = "三核共振 ×2!",     col = { 76, 232, 138 },  rain = 3  },
+    triple_bolt  = { id = "triple_bolt",  mult = 3,   dur = 8, label = "霹雳共振 ×3!",     col = { 72, 212, 255 },  rain = 4,  lightning = true },
+    triple_gem   = { id = "triple_gem",   mult = 5,   dur = 8, label = "红宝共振 ×5!",     col = { 255, 96, 178 },  rain = 5  },
+    triple_crown = { id = "triple_crown", mult = 10,  dur = 8, label = "皇冠共振 ×10!",    col = { 255, 206, 56 },  rain = 7,  vault = 1 },
     jackpot_777  = { id = "jackpot_777",  mult = 100, dur = 6, label = "星耀百倍 ×100!!",  col = { 255, 118, 255 }, rain = 10, vault = 1 },
 }
 
 -- 6. 商业级激励模拟广告位（节制冷却爆发，防止常驻主导数值）
 Config.AD_PLACEMENTS = {
     boost_3x = {
-        id = "boost_3x", title = "超级印钞 ×3", short = "×3印钞", cooldown = 360,
+        id = "boost_3x", title = "超级增产 ×3", short = "×3增产", cooldown = 360,
         iconKind = "relic", iconKey = "vip_card", inWelfare = true,
         desc = "全场收益翻 3 倍并持续 180 秒（上限 300 秒，冷却 6 分钟）！",
     },
@@ -660,7 +661,7 @@ Config.AD_PLACEMENTS = {
         desc = "在台面中央筑起 24 层六柱螺旋摩天金库塔（24枚高阶币+2枚45倍金库巨币），成塔倾倒！",
     },
     airdrop_5x = {
-        id = "airdrop_5x", title = "风投空投 ×5 暴富", short = "风投暴富", cooldown = 360,
+        id = "airdrop_5x", title = "风投空投 ×5 狂飙", short = "风投狂飙", cooldown = 360,
         iconKind = "event", iconKey = "vault_crack", inWelfare = true,
         desc = "巨额现金 + 25~60技能点 + 22层螺旋金库巨塔(含4枚45倍巨币) + 整整60秒全场×5！",
     },
@@ -680,15 +681,15 @@ Config.AD_PLACEMENTS = {
         desc = "看模拟广告立刻把超越世界排名获赠的技能点直接翻 3 倍！",
     },
     dice_reroll = {
-        id = "dice_reroll", title = "12面骰狂飙×2 (60秒)", short = "翻倍60秒", cooldown = 0,
+        id = "dice_reroll", title = "12面棱晶超频×2 (60秒)", short = "超频60秒", cooldown = 0,
         iconKind = "relic", iconKey = "clover", inWelfare = false,
-        desc = "看广告把 12 面骰倍率翻倍至 ×14~×24，并延长至整整 60 秒！（不看广告仅 8 秒）",
+        desc = "看广告把 12 面能量棱晶倍率提升至 ×14~×24，并延长至整整 60 秒！（不看广告仅 8 秒）",
     },
 }
 Config.AD_PLACEMENTS.jackpot_2x = {
-    id = "jackpot_2x", title = "JP 大奖再领一份", short = "JP×2", cooldown = 0,
+    id = "jackpot_2x", title = "金库宝藏再领一份", short = "宝藏×2", cooldown = 0,
     iconKind = "event", iconKey = "vault_crack", inWelfare = false,
-    desc = "看广告把刚刚爆出的 JP 大奖再领一份，直接翻倍落袋！",
+    desc = "看广告把刚刚释放的金库宝藏再领一份，额外多赚一整份收益！",
 }
 Config.AD_WELFARE_ORDER = { "boost_3x", "instant_fever", "vault_drop", "airdrop_5x" }
 

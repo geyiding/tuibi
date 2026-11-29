@@ -87,7 +87,7 @@ assert(#Config.TECH_UPGRADES == 12, "需有 12 项里程碑黑科技")
 assert(#Config.PRESTIGE_TALENTS == 4, "需有 4 项上市永久天赋")
 assert(#Config.IPO_ROUNDS == 12, "需有 12 轮非重置资本融资上市阶梯")
 assert(#Config.SLOT_SYMBOLS == 7 and Config.SLOT_SYMBOLS[Config.SLOT_JP_SYMBOL].id == "jp" and Config.SLOT_PRIZES.jackpot_777.mult == 100,
-    "九宫格幸运盘 6 个连线符号 + JP 宝箱与100倍头奖配置必须完整")
+    "六角蜂巢共振核 6 个共振徽章 + 金库宝箱与100倍头奖配置必须完整")
 assert(#Config.AD_WELFARE_ORDER == 4, "福利站应列出 4 项常驻模拟广告")
 for _, t in ipairs(Config.COIN_TIERS) do
     local cdef = Config.COINS[t.id]
@@ -312,26 +312,35 @@ for _ = 1, 600 do
 end
 assert(tSlot.luckTimer == 0 and tSlot.luckMult == 1, "倒计时结束后幸运三连倍率应归回 1x")
 
--- 8.6 九宫格：中奖线显示 reels、其余线绝不意外三连、JP 宝箱不压中奖线
+-- 8.6 六角蜂巢 7 格共振核：中心主核锚定规则、无误判、金库宝箱数量严格一致
 local tGrid = Tycoon.New(nil, { seed = 2718 })
 for _ = 1, 3000 do
     local out = tGrid:RollSlotOutcome()
     local g = out.grid
-    assert(type(g) == "table" and #g == 9, "九宫格必须 9 格")
-    for li, ln in ipairs(Config.SLOT_LINES) do
-        local a, b, c = g[ln[1]], g[ln[2]], g[ln[3]]
-        if li == out.winLine then
-            assert(a == out.reels[1] and b == out.reels[2] and c == out.reels[3], "中奖线必须正好显示 reels")
-        elseif li == out.jpLine then
-            assert(a == Config.SLOT_JP_SYMBOL and b == a and c == a, "宝箱连线必须是 3 个 JP 宝箱")
+    assert(type(g) == "table" and #g == (Config.HEX_CELL_COUNT or 7), "蜂巢必须 7 格（1 中心 + 6 外圈）")
+    local ln = Config.SLOT_LINES[out.winLine or out.jpLine]
+    if out.jpLine then
+        assert(ln[1] == 1 and g[1] == Config.SLOT_JP_SYMBOL and g[ln[2]] == Config.SLOT_JP_SYMBOL and g[ln[3]] == Config.SLOT_JP_SYMBOL,
+            "宝箱共振链必须是 3 个金库宝箱（含中心主核）")
+    else
+        local outerMatches = 0
+        for i = 2, 7 do
+            if g[i] == g[1] then outerMatches = outerMatches + 1 end
+        end
+        if out.prize.id == "miss" then
+            assert(outerMatches == 0, "未共振时外圈绝不可与中心主核同徽章")
+        elseif out.prize.id == "pair" then
+            assert(outerMatches == 1 and ln[1] == 1 and g[ln[2]] == g[1] and g[ln[3]] ~= g[1],
+                "双核共振时外圈必须有且仅有 1 格与中心主核同徽章")
         else
-            assert(not (a == b and b == c), "非中奖线绝不可意外连成三连")
+            assert(outerMatches == 2 and ln[1] == 1 and g[ln[2]] == g[1] and g[ln[3]] == g[1],
+                "三核共振时外圈必须有且仅有 2 格与中心主核同徽章")
         end
     end
     local chests = 0
-    for i = 1, 9 do if g[i] == Config.SLOT_JP_SYMBOL then chests = chests + 1 end end
-    assert(chests == (out.chests or 0) + (out.jpLine and 3 or 0), "宝箱数量必须与点灯数一致")
-    assert((out.prize.mult > 1) == (out.winLine ~= nil), "有奖才有中奖线")
+    for i = 1, 7 do if g[i] == Config.SLOT_JP_SYMBOL then chests = chests + 1 end end
+    assert(chests == (out.chests or 0) + (out.jpLine and 3 or 0), "宝箱数量必须与充能晶核数一致")
+    assert((out.prize.mult > 1) == (out.winLine ~= nil), "有奖才有共振链")
 end
 
 -- 8.7 JP 大奖池：抽成养分 -> 点灯 -> JP CHANCE 跑灯 -> 倾泻到账 + 币瀑布 -> 弹窗 -> 广告再领一份 -> 存档往返

@@ -68,7 +68,7 @@ function Start()
     assert(TycoonHud.GetCurModal() == "mockAd", "点击激励广告必须打开模拟广告弹窗")
     UI.Layout()
     cb.OnMockAdFinish()
-    assert(ty.adBoostLeft > 0, "模拟广告领奖必须激活 3 倍印钞")
+    assert(ty.adBoostLeft > 0, "模拟广告领奖必须激活 3 倍增产")
 
     -- 4. 设置与兑换码防重领
     cb.OnOpenSettings()

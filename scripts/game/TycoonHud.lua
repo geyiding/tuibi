@@ -236,7 +236,7 @@ local function BuildMainPage(stageWidget, cb)
 
     -- 右侧浮动看广告快捷按钮（远离顶部右侧 108px 胶囊且严格 left/right >= 8）
     r.adBoostPill = NeoButton {
-        text = "×3印钞", variant = "magenta", minHeight = 38, paddingHorizontal = 10, fontSize = 12,
+        text = "×3增产", variant = "magenta", minHeight = 38, paddingHorizontal = 10, fontSize = 12,
         onClick = function() if cb.OnWatchAd then cb.OnWatchAd("boost_3x") end end,
     }
     r.airdropPill = NeoButton {
@@ -927,7 +927,7 @@ local function BuildAirdropModal(cb)
     r.airTitle = UI.Label { text = "商业风投空投箱", fontSize = 20, fontWeight = "bold", fontColor = U.gold }
     r.airDesc = UI.Label { text = "", fontSize = 13, fontColor = U.textDim, whiteSpace = "normal", textAlign = "center", width = "100%" }
     r.airDetAdBtn = NeoButton {
-        text = "广告×5暴富", variant = "primary", flexGrow = 1, flexBasis = 0, minHeight = 46,
+        text = "广告×5狂飙", variant = "primary", flexGrow = 1, flexBasis = 0, minHeight = 46,
         onClick = function() if cb.OnClaimAirdrop then cb.OnClaimAirdrop(true) end end,
     }
     local box = NeoFrame {
@@ -967,8 +967,8 @@ local function BuildFormulaModal()
                 children = {
                     UI.Label { text = "1. 钱只涨不花直冲世界第1！达标与排名跃升均赠技能点。", fontSize = 13, fontColor = U.text, whiteSpace = "normal", width = "100%" },
                     UI.Label { text = "2. 下方页签亮灯即点：用技能点升机台、解新币（可设6枚常驻）与黑科技。", fontSize = 13, fontColor = U.text, whiteSpace = "normal", width = "100%" },
-                    UI.Label { text = "3. 过幸运门转九宫格幸运盘；砸中拖金袋小人摇12面骰、戳破黄金气球与随机黄金暴走可叠出惊喜高倍！", fontSize = 13, fontColor = U.text, whiteSpace = "normal", width = "100%" },
-                    UI.Label { text = "4. 每笔收入 10% 存进 JP 奖池；九宫格开出宝箱点亮 JP 灯，7 盏全亮进 JP CHANCE，跑灯停在 GRAND 就把整个奖池一次性倾泻给你！", fontSize = 13, fontColor = U.text, whiteSpace = "normal", width = "100%" },
+                    UI.Label { text = "3. 过幸运门激活六角蜂巢共振核：外圈与中心主核同徽章触发双核/三核共振（1.5×~100×）；砸中拖金袋小人、戳破黄金气球与黄金暴走可叠出惊喜高倍！", fontSize = 13, fontColor = U.text, whiteSpace = "normal", width = "100%" },
+                    UI.Label { text = "4. 每笔收益额外蓄能 10% 至金库宝池；蜂巢开出金库宝箱点亮晶核，7 颗集满启动炉芯逐级冲阶，突破惊喜→黄金→超级释放巨额金库！", fontSize = 13, fontColor = U.text, whiteSpace = "normal", width = "100%" },
                 },
             },
             NeoFrame {
@@ -988,18 +988,18 @@ end
 -- 砸中拖金袋小人 -> 12面幸运骰弹窗（点数 <= 6 可看广告重掷并保底翻倍至 ×14~×24）
 local function BuildDiceModal(cb)
     local r = st.refs
-    r.diceTitle = UI.Label { text = "砸中金袋小人 · 12面幸运骰", fontSize = 18, fontWeight = "bold", fontColor = U.gold, textAlign = "center", width = "100%" }
+    r.diceTitle = UI.Label { text = "砸中金袋小人 · 12面能量棱晶", fontSize = 18, fontWeight = "bold", fontColor = U.gold, textAlign = "center", width = "100%" }
     r.diceView = Widgets.DiceView { width = "100%", height = 136, face = 12, mult = 12, rolling = true }
     r.diceDesc = UI.Label {
-        text = "12面狂欢骰飞速旋转中，即将揭晓全场额外乘区倍率……",
+        text = "12面棱晶极速充能中，即将揭晓全场额外乘区倍率……",
         fontSize = 13, lineHeight = 1.35, fontColor = U.textDim, whiteSpace = "normal", textAlign = "center", width = "100%",
     }
     r.diceClaimBtn = NeoButton {
-        text = "掷骰中...", variant = "primary", flexGrow = 1, flexBasis = 0, minHeight = 46, fontSize = 14,
+        text = "充能中...", variant = "primary", flexGrow = 1, flexBasis = 0, minHeight = 46, fontSize = 14,
         onClick = function() if cb.OnDiceClaim then cb.OnDiceClaim() end end,
     }
     r.diceRerollBtn = NeoButton {
-        text = "广告重掷 ×14~24", variant = "primary", flexGrow = 1.2, flexBasis = 0, minHeight = 46, fontSize = 13, visible = false,
+        text = "广告超频 ×14~24", variant = "primary", flexGrow = 1.2, flexBasis = 0, minHeight = 46, fontSize = 13, visible = false,
         onClick = function() if cb.OnDiceRerollAd then cb.OnDiceRerollAd() end end,
     }
     local box = NeoFrame {
@@ -1019,7 +1019,7 @@ end
 local function BuildJackpotModal(cb)
     local r = st.refs
     r.jpArt = NeoIcon { kind = "event", key = "vault_crack", width = "100%", height = 150 }
-    r.jpTitle = UI.Label { text = "GRAND JP!!", fontSize = 26, fontWeight = "bold", fontColor = U.gold, textAlign = "center", width = "100%" }
+    r.jpTitle = UI.Label { text = "超级金库!!", fontSize = 26, fontWeight = "bold", fontColor = U.gold, textAlign = "center", width = "100%" }
     r.jpAmount = UI.Label { text = "+¥0", fontSize = 30, fontWeight = "bold", fontColor = U.gold, textAlign = "center", width = "100%" }
     r.jpDesc = UI.Label {
         text = "", fontSize = 13, lineHeight = 1.35, fontColor = U.textDim, whiteSpace = "normal", textAlign = "center", width = "100%",
@@ -1242,20 +1242,20 @@ local function ApplyDiceSettledUI()
         r.diceView:SetDice(face, mult, d.rerolled == true, false)
     end
     if d.rerolled then
-        SetLbl(r.diceTitle, string.format("广告狂飙翻倍 · ×%d (整整60秒!)", mult))
-        SetLbl(r.diceDesc, string.format("骰面 ×2 翻倍至 ×%d，大幅延长至整整 %d 秒（另送 6 枚高阶币雨），与三连/狂欢/印钞直接叠乘！", mult, dur))
+        SetLbl(r.diceTitle, string.format("广告狂飙超频 · ×%d (整整60秒!)", mult))
+        SetLbl(r.diceDesc, string.format("棱晶 ×2 增幅至 ×%d，大幅延长至整整 %d 秒（另送 6 枚高阶币雨），与共振/狂欢/增产直接叠乘！", mult, dur))
         if r.diceClaimBtn then r.diceClaimBtn:SetText("激活 ×" .. tostring(mult) .. " 狂飙60秒!") end
     elseif face <= 1 then
-        SetLbl(r.diceTitle, "掷出 1 点 · 保底暖心奖")
-        SetLbl(r.diceDesc, "掷出 1 点，免费领保底 3 枚最高币；点击【广告翻倍】立即变身 ×14~×24 整整 60 秒！")
+        SetLbl(r.diceTitle, "1 级充能 · 暖心补给")
+        SetLbl(r.diceDesc, "1 级充能，免费领暖心 3 枚最高币；点击【广告超频】立即跃升 ×14~×24 整整 60 秒！")
         if r.diceClaimBtn then r.diceClaimBtn:SetText("收下 3 枚高阶币") end
     elseif face <= 6 then
-        SetLbl(r.diceTitle, string.format("掷出 %d 点 · 免费×%d (%d秒)", face, mult, dur))
-        SetLbl(r.diceDesc, string.format("不看广告直接激活 ×%d（仅 %d 秒）；看广告重掷保底 ×14~×24 且延至整整 60 秒！", mult, dur))
+        SetLbl(r.diceTitle, string.format("充能 %d 级 · 免费×%d (%d秒)", face, mult, dur))
+        SetLbl(r.diceDesc, string.format("不看广告直接激活 ×%d（仅 %d 秒）；看广告超频锁定 ×14~×24 且延至整整 60 秒！", mult, dur))
         if r.diceClaimBtn then r.diceClaimBtn:SetText(string.format("免费领 ×%d (%d秒)", mult, dur)) end
     else
-        SetLbl(r.diceTitle, string.format("掷出 %d 点 · 免费×%d (%d秒)", face, mult, dur))
-        SetLbl(r.diceDesc, string.format("不看广告可直接领 ×%d（%d 秒）；看广告立刻直接翻倍成 ×%d 且延至整整 60 秒！", mult, dur, face * 2))
+        SetLbl(r.diceTitle, string.format("充能 %d 级 · 免费×%d (%d秒)", face, mult, dur))
+        SetLbl(r.diceDesc, string.format("不看广告可直接领 ×%d（%d 秒）；看广告立刻直接增幅成 ×%d 且延至整整 60 秒！", mult, dur, face * 2))
         if r.diceClaimBtn then r.diceClaimBtn:SetText(string.format("免费领 ×%d (%d秒)", mult, dur)) end
     end
     if r.diceClaimBtn then r.diceClaimBtn:SetDisabled(false) end
@@ -1263,7 +1263,7 @@ local function ApplyDiceSettledUI()
     if r.diceRerollBtn then
         r.diceRerollBtn:SetVisible(canAd)
         if canAd then
-            r.diceRerollBtn:SetText((face <= 6) and "广告重掷×14~24 (60秒)" or string.format("广告翻倍×%d (60秒)", face * 2))
+            r.diceRerollBtn:SetText((face <= 6) and "广告超频×14~24 (60秒)" or string.format("广告增幅×%d (60秒)", face * 2))
         end
     end
 end
@@ -1277,11 +1277,11 @@ function TycoonHud.OpenDiceModal(diceInfo)
     if r.diceView and r.diceView.SetDice then
         r.diceView:SetDice(diceInfo.face or 12, diceInfo.mult or 12, diceInfo.rerolled == true, true)
     end
-    SetLbl(r.diceTitle, "砸中金袋小人 · 12面幸运骰")
-    SetLbl(r.diceDesc, "12面狂欢骰飞速旋转中，即将揭晓全场额外乘区倍率……")
+    SetLbl(r.diceTitle, "砸中金袋小人 · 12面能量棱晶")
+    SetLbl(r.diceDesc, "12面棱晶极速充能中，即将揭晓全场额外乘区倍率……")
     if r.diceClaimBtn then
         r.diceClaimBtn:SetDisabled(true)
-        r.diceClaimBtn:SetText("掷骰中...")
+        r.diceClaimBtn:SetText("充能中...")
     end
     if r.diceRerollBtn then r.diceRerollBtn:SetVisible(false) end
     TycoonHud.OpenModal("dice")
@@ -1296,11 +1296,11 @@ function TycoonHud.StartDiceRerollAnim(diceInfo)
     if r.diceView and r.diceView.SetDice then
         r.diceView:SetDice(diceInfo.face or 12, diceInfo.mult or 24, true, true)
     end
-    SetLbl(r.diceTitle, "广告狂飙翻倍 · ×14~×24 整整60秒!")
-    SetLbl(r.diceDesc, "12面骰全力蓄能翻倍，即刻生效整整 60 秒超高爆发……")
+    SetLbl(r.diceTitle, "广告狂飙超频 · ×14~×24 整整60秒!")
+    SetLbl(r.diceDesc, "12面棱晶全力超频蓄能，即刻生效整整 60 秒超高爆发……")
     if r.diceClaimBtn then
         r.diceClaimBtn:SetDisabled(true)
-        r.diceClaimBtn:SetText("翻倍蓄能中...")
+        r.diceClaimBtn:SetText("超频蓄能中...")
     end
     if r.diceRerollBtn then r.diceRerollBtn:SetVisible(false) end
 end
@@ -1314,16 +1314,16 @@ function TycoonHud.TickDice(dt)
     end
 end
 
---- JP 倾泻后弹出结算（奖金已到账；广告再领一份）
+--- 金库爆发后弹出结算（收益已到账；广告再领一份）
 function TycoonHud.OpenJackpotModal(payout)
     if not payout then return end
     st.jpPayout = payout
     local r = st.refs
     local col = payout.col or C.gold
-    SetLbl(r.jpTitle, (payout.name or "JP") .. "!!" .. (((payout.bonus or 1) > 1) and ("  NEXT ×" .. tostring(payout.bonus)) or ""))
+    SetLbl(r.jpTitle, (payout.name or "金库宝藏") .. "!!" .. (((payout.bonus or 1) > 1) and ("  升阶 ×" .. tostring(payout.bonus)) or ""))
     SetLblCol(r.jpTitle, { col[1], col[2], col[3], 255 })
     SetLbl(r.jpAmount, "+" .. Number.FormatCash(payout.amount or 0))
-    SetLbl(r.jpDesc, "平时每一笔推币收入都有 10% 悄悄存进了 JP 奖池，这一刻一次性全部倾泻给你，奖金已经到账！看广告可以再领一份同样的奖金。")
+    SetLbl(r.jpDesc, "平时每次推币都在默默为金库宝池积攒 10% 能量，这一刻全部释放给你，收益已到账！看广告可再领一份同等丰厚收益。")
     if r.jpAdBtn then
         r.jpAdBtn:SetVisible(payout.adClaimed ~= true)
         r.jpAdBtn:SetText("看广告再领 +" .. Number.FormatCompact(payout.amount or 0))
@@ -1502,7 +1502,7 @@ function TycoonHud.RefreshMain(ty)
         boostVar = "dark"
         boostShine = false
     else
-        boostTxt = "×3印钞"
+        boostTxt = "×3增产"
         boostVar = "magenta"
         boostShine = true
     end
@@ -1827,7 +1827,7 @@ function TycoonHud.RefreshAirdrop()
     r.airArt:SetIcon("event", ev.id, 1)
     SetLbl(r.airTitle, "风投空投 · " .. ev.name)
     SetLbl(r.airDesc, string.format(
-        "免费领：%s + %d 枚当前最高币\n看广告暴富：%s + %d 技能点 + 22层螺旋金库巨塔(含%d枚45倍巨币) + %d秒全场×%d！",
+        "免费领：%s + %d 枚当前最高币\n看广告狂飙：%s + %d 技能点 + 22层螺旋金库巨塔(含%d枚45倍巨币) + %d秒全场×%d！",
         Number.FormatCash(pv.freeCash), pv.freeCoins,
         Number.FormatCash(pv.adCash), pv.adSp, pv.adVaults, pv.adBuffDur or 60, pv.adBuffMult or 5
     ))
@@ -1844,7 +1844,7 @@ function TycoonHud.RefreshFormula()
     local eraTtl = ty.GetEraTitle and ty:GetEraTitle() or nil
     local eraNote = eraTtl and string.format("\n星际纪元【%s】：×%s 永久飞升加成", eraTtl, Number.FormatMul(3 ^ (ty.era or 0))) or ""
     SetLbl(st.refs.formMultLbl, string.format(
-        "机台全币：×%s   |   黑科技乘区：×%s\n传奇股+基因：×%s   |   连击加成：×%s\n狂欢时刻：×%s   |   幸运三连：×%s\n奇遇惊喜：×%s   |   广告×3：×%s\n合计总倍率：×%s\n下一技能点阈值：%s（可用 %s 点）%s",
+        "机台全币：×%s   |   黑科技乘区：×%s\n传奇股+基因：×%s   |   连击加成：×%s\n狂欢时刻：×%s   |   蜂巢共振：×%s\n奇遇惊喜：×%s   |   广告×3：×%s\n合计总倍率：×%s\n下一技能点阈值：%s（可用 %s 点）%s",
         Number.FormatMul(d.machine), Number.FormatMul(d.tech),
         Number.FormatMul(d.prestige), Number.FormatMul(d.combo),
         Number.FormatMul(d.fever), Number.FormatMul(d.luck or 1),
